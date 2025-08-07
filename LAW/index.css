@@ -1,0 +1,307 @@
+body {
+ background: #181a1b;
+  color: #fff;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.perplexity-root {
+ display: flex;
+  height: 100vh;
+  width: 100vw;
+  background: #181a1b;
+}
+
+.perplexity-sidebar {
+ width: 220px;
+  background: #1c1e20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px 0;
+  border-right: 1px solid #232324;
+}
+
+.sidebar-logo {
+ width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.sidebar-nav {
+ flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-btn {
+ width: 100%;
+  background: none;
+  border: none;
+  color: #b0b3b8;
+  font-size: 1rem;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  border-radius: 8px 0 0 8px;
+  transition: background0.2s, color0.2s;
+}
+.sidebar-btn.active,
+.sidebar-btn:hover {
+ background: #232324;
+  color: #fff;
+}
+
+.sidebar-bottom {
+ width: 100%;
+  margin-top: auto;
+  padding-bottom: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.perplexity-main {
+ flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: stretch;
+  background: #181a1b;
+}
+
+.perplexity-center {
+ margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  max-width: 900px;
+}
+
+.perplexity-title {
+ font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 60px;
+  margin-bottom: 40px;
+  letter-spacing: 2px;
+  color: #fff;
+  text-align: center;
+}
+
+.perplexity-chatbox.landing {
+ width: 100%;
+  max-width: 600px;
+  background: #232324;
+  border-radius: 18px;
+  box-shadow: 0 2px 24px rgba(0,0,0,0.12);
+  padding: 0;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+.perplexity-input.landing {
+ flex: 1;
+  padding: 24px;
+  border-radius: 16px;
+  border: none;
+  font-size: 1.2rem;
+  background: #232324;
+  color: #fff;
+  outline: none;
+  margin-left: 16px;
+}
+
+.perplexity-send-btn.landing {
+ margin-right: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.perplexity-chat-history {
+ width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  margin-top: 60px;
+  margin-bottom: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  /* Add these: */
+ overflow-y: auto;
+  /* Set a max height so it doesn't overflow the viewport */
+ max-height: calc(100vh -180px); /* adjust180px as needed for your header/input */
+ padding-bottom: 100px; /* add enough bottom padding for the input bar */
+}
+
+.perplexity-msg-row {
+ display: flex;
+  width: 100%;
+}
+
+.perplexity-msg-row.user {
+ justify-content: flex-end;
+}
+
+.perplexity-msg-row.bot {
+ justify-content: flex-start;
+}
+
+.perplexity-msg-bubble {
+ max-width: 70%;
+  padding: 14px 18px;
+  border-radius: 16px;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  word-break: break-word;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.perplexity-msg-bubble.user {
+ background: linear-gradient(90deg, #00bcd4 0%, #2196f3 100%);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+  border-bottom-left-radius: 16px;
+  text-align: left;
+}
+
+.perplexity-msg-bubble.bot {
+ background: #343541;
+  color: #ececec;
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 16px;
+  text-align: left;
+}
+
+.perplexity-user-prompt {
+ align-self: flex-end;
+  background: #232324;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 24px;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  margin-right: 24px;
+  max-width: 60%;
+  text-align: right;
+  font-weight: 500;
+}
+
+.perplexity-bot-response {
+ background: none;
+  color: #fff;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  padding: 0 24px;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+.perplexity-bot-response h1,
+.perplexity-bot-response h2,
+.perplexity-bot-response h3 {
+ font-weight: 700;
+  margin: 1em 0 0.5em 0;
+}
+.perplexity-bot-response ul,
+.perplexity-bot-response ol {
+ margin-left: 1.2em;
+  margin-bottom: 0.5em;
+}
+.perplexity-bot-response li {
+ margin-bottom: 0.3em;
+}
+.perplexity-bot-response strong {
+ font-weight: 700;
+}
+.perplexity-bot-response em {
+ font-style: italic;
+}
+
+.perplexity-input-row.chat {
+ position: fixed;
+  left: 220px;
+  right: 0;
+  bottom: 0;
+  background: transparent;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  z-index: 10;
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+  height: 72px;
+}
+
+.perplexity-input.chat {
+  width: 100%;
+  padding: 18px 54px 18px 18px; /* right padding for the button */
+  border-radius: 16px;
+  border: none;
+  font-size: 1.1rem;
+  background: #232324;
+  color: #fff;
+  outline: none;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  transition: background0.2s;
+}
+
+.perplexity-send-btn.chat {
+ position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background0.2s;
+  padding: 0;
+  box-shadow: none;
+}
+
+.perplexity-mic-btn,
+.perplexity-tools-btn {
+ width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background0.2s;
+  padding: 0;
+}
+
+.perplexity-input-wrapper {
+ position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.perplexity-send-btn.chat:disabled {
+ opacity: 0.5;
+  cursor: not-allowed;
+}
